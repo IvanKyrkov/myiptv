@@ -1,0 +1,320 @@
+{
+  "name": "MyIPTV",
+  "cache_dir": "cache",
+  "sources": {
+    "urls": [
+      "https://iptv-org.github.io/iptv/languages/rus.m3u",
+      "https://iptv-org.github.io/iptv/countries/ru.m3u"
+    ],
+    "local_dir": "sources",
+    "timeout": 30,
+    "retries": 1,
+    "own_playlists": "config/own_playlists.csv",
+    "workers": 8
+  },
+  "catalog": "data/catalog.csv",
+  "criteria": "config/criteria.csv",
+  "rejected": "config/rejected.txt",
+  "filters": {
+    "timeshift_allow": [
+      0,
+      4
+    ],
+    "quality_allow": [
+      "UHD",
+      "FHD",
+      "HD",
+      "SD"
+    ],
+    "max_streams_per_channel": 2
+  },
+  "new_channel": {
+    "enabled": true,
+    "group": "new",
+    "name_prefix": "🆕 ",
+    "max_per_run": 50,
+    "max_streams_per_channel": 1
+  },
+  "checker": {
+    "enabled": false,
+    "only_new": true,
+    "timeout": 8,
+    "workers": 32,
+    "cache_days": 3
+  },
+  "output": {
+    "playlist": "out/MyIPTV.m3u",
+    "report": "out/last_run.md",
+    "state": "state/last_run.json",
+    "health": "state/health.csv",
+    "log": "logs/run.log",
+    "epg_url": "https://iptvx.one/EPG",
+    "min_keep_ratio": 0.5
+  },
+  "http": {
+    "host": "127.0.0.1",
+    "port": 8765
+  },
+  "schedule": {
+    "task_name": "MyIPTV-Update",
+    "http_task_name": "MyIPTV-HTTP",
+    "period_days": 7,
+    "time": "04:30"
+  },
+  "groups": {
+    "new": "НОВОЕ",
+    "federal": "ФЕДЕРАЛЬНЫЕ",
+    "news": "НОВОСТИ",
+    "movies": "КИНО",
+    "kinozal": "КИНОЗАЛЫ",
+    "kids": "ДЕТЯМ",
+    "entertain": "РАЗВЛЕКАТЕЛЬНЫЕ",
+    "edu": "ПОЗНАВАТЕЛЬНЫЕ",
+    "sport": "СПОРТ",
+    "music": "МУЗЫКА",
+    "radio": "РАДИО",
+    "region": "РЕГИОНАЛЬНЫЕ",
+    "foreign": "ЗАРУБЕЖНЫЕ",
+    "adult": "18+",
+    "other": "РАЗНОЕ"
+  },
+  "groups_order": [
+    "new",
+    "federal",
+    "news",
+    "movies",
+    "kinozal",
+    "kids",
+    "entertain",
+    "edu",
+    "sport",
+    "music",
+    "radio",
+    "region",
+    "foreign",
+    "adult",
+    "other"
+  ],
+  "classify": {
+    "rules": [
+      [
+        "kinozal",
+        [
+          "кинозал",
+          "фильмотека",
+          "cineman",
+          "ushba",
+          "yosso",
+          "veles",
+          "kbc"
+        ]
+      ],
+      [
+        "adult",
+        [
+          "18+",
+          "xxx",
+          "erotic",
+          "эрот",
+          "strawberry",
+          "adult",
+          "для взрослых",
+          "porn"
+        ]
+      ],
+      [
+        "kids",
+        [
+          "детск",
+          "мульт",
+          "kids",
+          "cartoon",
+          "дети",
+          "junior",
+          "малыш",
+          "анимац",
+          "disney",
+          "nickelodeon",
+          "boomerang"
+        ]
+      ],
+      [
+        "radio",
+        [
+          "радио",
+          "radio"
+        ]
+      ],
+      [
+        "music",
+        [
+          "музык",
+          "music",
+          "mtv",
+          "m2o",
+          "шансон",
+          "hit",
+          "клип",
+          "musicbox"
+        ]
+      ],
+      [
+        "sport",
+        [
+          "спорт",
+          "sport",
+          "матч",
+          "футбол",
+          "hockey",
+          "ufc",
+          "fight",
+          "boxing"
+        ]
+      ],
+      [
+        "movies",
+        [
+          "кино",
+          "фильм",
+          "сериал",
+          "movie",
+          "cinema",
+          "film",
+          "premiere",
+          "horror",
+          "thriller"
+        ]
+      ],
+      [
+        "entertain",
+        [
+          "развлек",
+          "tlc",
+          "hgtv",
+          "entertain",
+          "лайфстайл",
+          "реалити"
+        ]
+      ],
+      [
+        "edu",
+        [
+          "познава",
+          "discovery",
+          "history",
+          "nat geo",
+          "наука",
+          "docu",
+          "science",
+          "documentary"
+        ]
+      ],
+      [
+        "news",
+        [
+          "новост",
+          "news",
+          "инфо"
+        ]
+      ],
+      [
+        "federal",
+        [
+          "федеральн",
+          "эфирн",
+          "первый канал",
+          "стс",
+          "тнт",
+          "россия 1",
+          "россия 24",
+          "нтв",
+          "пятый",
+          "звезда",
+          "твц",
+          "рентв",
+          "матч тв",
+          "карусель",
+          "домашний"
+        ]
+      ],
+      [
+        "region",
+        [
+          "региональ",
+          "местн",
+          "область",
+          "край"
+        ]
+      ],
+      [
+        "foreign",
+        [
+          "китай",
+          "сша",
+          "usa",
+          "великобритан",
+          "turkey",
+          "india",
+          "arab",
+          "france"
+        ]
+      ]
+    ],
+    "group_map": {
+      "кинозал": "kinozal",
+      "фильмотек": "kinozal",
+      "детск": "kids",
+      "мульт": "kids",
+      "kids": "kids",
+      "children": "kids",
+      "animation": "kids",
+      "кино": "movies",
+      "фильм": "movies",
+      "сериал": "movies",
+      "movie": "movies",
+      "series": "movies",
+      "cinema": "movies",
+      "classic": "movies",
+      "музык": "music",
+      "music": "music",
+      "новост": "news",
+      "news": "news",
+      "спорт": "sport",
+      "sport": "sport",
+      "познават": "edu",
+      "документ": "edu",
+      "наука": "edu",
+      "science": "edu",
+      "documentary": "edu",
+      "education": "edu",
+      "history": "edu",
+      "nature": "edu",
+      "culture": "edu",
+      "развлек": "entertain",
+      "entertainment": "entertain",
+      "comedy": "entertain",
+      "lifestyle": "entertain",
+      "family": "entertain",
+      "general": "entertain",
+      "variety": "entertain",
+      "talk": "entertain",
+      "радио": "radio",
+      "radio": "radio",
+      "18+": "adult",
+      "взросл": "adult",
+      "эрот": "adult",
+      "xxx": "adult",
+      "adult": "adult",
+      "регион": "region",
+      "федеральн": "federal",
+      "эфирн": "federal",
+      "auto": "other",
+      "travel": "other",
+      "shop": "other",
+      "weather": "other",
+      "relig": "other",
+      "other": "other",
+      "undefined": "other"
+    }
+  }
+}

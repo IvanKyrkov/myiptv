@@ -1,0 +1,14 @@
+﻿type,value,group,timeshift,pin,note
+category,federal,,,,Федеральные каналы (вся категория)
+category,news,,,,Новости
+category,movies,,,,Кино и сериалы
+category,kids,,,,Детям
+category,entertain,,,,Развлекательные
+category,edu,,,,Познавательные
+category,sport,,,,Спорт
+category,music,,,,Музыка
+channel,Звезда,ФЕДЕРАЛЬНЫЕ,0;4,1,"Пример: конкретный канал, таймшифты 0 и +4 (Новосибирск)"
+exclude,adult,,,,мета-класс целиком
+exclude,region,,,,мета-класс целиком
+exclude,foreign,,,,мета-класс целиком
+exclude,radio,,,,мета-класс целиком
