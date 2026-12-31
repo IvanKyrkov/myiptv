@@ -1,0 +1,51 @@
+name: Update MyIPTV playlist
+
+on:
+  schedule:
+    # Еженедельно, понедельник 04:30 по Новосибирску (UTC+7) = воскресенье 21:30 UTC.
+    - cron: "30 21 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-playlist
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build playlist
+        run: python build_myiptv.py
+
+      - name: Commit updated playlist
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add out/MyIPTV.m3u out/last_run.md state/last_run.json logs/run.log
+          if git diff --cached --quiet; then
+            echo "Изменений нет — коммит не нужен."
+          else
+            git commit -m "Обновление плейлиста MyIPTV ($(date -u +%Y-%m-%dT%H:%MZ))"
+            git push
+          fi
+
+      - name: Upload run report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: myiptv-report
+          path: out/last_run.md
+          retention-days: 7
+          if-no-files-found: ignore
