@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31 12:18 +0700",
+  "updated": "2026-12-31 06:08 +0000",
   "status": "ok",
   "streams": 18634,
   "channels": 14513,
@@ -15,5 +15,5 @@
     "СПОРТ": 2565,
     "МУЗЫКА": 2393
   },
-  "playlist": "out/MyIPTV.m3u"
+  "playlist": "/home/runner/work/myiptv/myiptv/out/MyIPTV.m3u"
 }

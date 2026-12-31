@@ -1,5 +1,5 @@
-#EXTM3U url-tvg="https://iptvx.one/EPG" update="2026-12-31 12:18 +0700"
-# MyIPTV: обновлено 2026-12-31 12:18 +0700 | каналов: 14513 | потоков: 18634 | новых: 50
+#EXTM3U url-tvg="https://iptvx.one/EPG" update="2026-12-31 06:08 +0000"
+# MyIPTV: обновлено 2026-12-31 06:08 +0000 | каналов: 14513 | потоков: 18634 | новых: 50
 #EXTINF:-1 tvg-id="100NEWS.ua@SD" tvg-logo="https://i.imgur.com/bSXKdK5.png" group-title="НОВОЕ",🆕 100% NEWS (576p)
 http://85.238.112.40:8810/hls_sec/239.33.16.32-.m3u8
 #EXTINF:-1 tvg-id="312Kino.kg@SD" tvg-logo="https://i.ibb.co/3m9LrLj/k7gIibH.png" group-title="НОВОЕ",🆕 312 Kino (406p)
